@@ -1,7 +1,6 @@
 <template>
     <div class="flex items-center justify-center min-h-screen bg-gray-100">
         <div class="bg-gray-300 p-6 border-2 border-gray-600 shadow-xl w-80">
-            <!-- Display -->
             <div
                 :class="['border border-gray-400 p-4 mb-4 text-right text-3xl font-mono h-16 flex items-center justify-end overflow-hidden transition-colors duration-100', 
                          isCalculating ? 'bg-green-100' : 'bg-white']"
@@ -9,9 +8,7 @@
                 {{ current || "0" }}
             </div>
 
-            <!-- Buttons Grid -->
             <div class="grid grid-cols-4 gap-2">
-                <!-- Row 1 -->
                 <NumberButton value="1" @select="append" />
                 <NumberButton value="2" @select="append" />
                 <NumberButton value="3" @select="append" />
@@ -23,7 +20,6 @@
                     +
                 </button>
 
-                <!-- Row 2 -->
                 <NumberButton value="4" @select="append" />
                 <NumberButton value="5" @select="append" />
                 <NumberButton value="6" @select="append" />
@@ -35,7 +31,6 @@
                     -
                 </button>
 
-                <!-- Row 3 -->
                 <NumberButton value="7" @select="append" />
                 <NumberButton value="8" @select="append" />
                 <NumberButton value="9" @select="append" />
@@ -47,7 +42,6 @@
                     x
                 </button>
 
-                <!-- Row 4 -->
                 <NumberButton value="0" @select="append" />
                 <button
                     class="col-span-2 bg-white border border-gray-400 p-4 text-xl font-bold hover:bg-gray-100 active:bg-gray-300 active:scale-95 transition-all select-none"
@@ -131,7 +125,6 @@ const calculate = () => {
             break;
     }
 
-    // Flash animation
     isCalculating.value = true;
     setTimeout(() => {
         isCalculating.value = false;
